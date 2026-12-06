@@ -1,0 +1,21 @@
+/home/vscode/.local/lib/python3.11/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+
+PLAY [Deploy rendered IOS XE configurations] ***********************************
+
+TASK [Create the local dry-run directory] **************************************
+skipping: [cat9k]
+
+TASK [Compare the rendered config with the running config] *********************
+[WARNING]: To ensure idempotency and correct diff the input configuration lines should be similar to how they appear if present in the running configuration on device including the indentation
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: Direct access to the `environment` attribute is deprecated. This feature will be removed from ansible-core version 2.23. Consider using `copy_with_new_env` or passing `overrides` to `template`.
+[DEPRECATION WARNING]: Passing `warnings` to `exit_json` or `fail_json` is deprecated. This feature will be removed from ansible-core version 2.23. Use `AnsibleModule.warn` instead.
+changed: [cat9k]
+
+TASK [Save the proposed changes for this device] *******************************
+skipping: [cat9k]
+
+PLAY RECAP *********************************************************************
+cat9k                      : ok=1    changed=1    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+

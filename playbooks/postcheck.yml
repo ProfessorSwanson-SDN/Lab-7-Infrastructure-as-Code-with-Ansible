@@ -1,0 +1,42 @@
+---
+- name: Verify deployed IOS XE loopbacks
+  hosts: iosxe
+  gather_facts: false
+
+  tasks:
+    - name: Collect loopback interface and configuration output
+      cisco.ios.ios_command:
+        commands:
+          - show ip interface brief | include Loopback
+          - show running-config | section Loopback
+      register: loopback_check
+
+    - name: Create the local post-check directory
+      ansible.builtin.file:
+        path: "{{ playbook_dir }}/../data/postcheck"
+        state: directory
+        mode: '0755'
+      delegate_to: localhost
+      run_once: true
+
+    - name: Save both command outputs for this device
+      ansible.builtin.copy:
+        dest: "{{ playbook_dir }}/../data/postcheck/{{ inventory_hostname }}.txt"
+        mode: '0644'
+        content: |
+          Device: {{ inventory_hostname }}
+
+          show ip interface brief | include Loopback
+          {{ loopback_check.stdout[0] }}
+
+          show running-config | section Loopback
+          {{ loopback_check.stdout[1] }}
+      delegate_to: localhost
+
+    - name: Verify each expected loopback appears in both outputs
+      ansible.builtin.assert:
+        that:
+          - loopback_check.stdout[0] is search('(?m)^' ~ (item | regex_escape) ~ '[ \t]+')
+          - loopback_check.stdout[1] is search('(?m)^interface ' ~ (item | regex_escape) ~ '[ \t]*$')
+        fail_msg: "{{ item }} is missing from the post-check output for {{ inventory_hostname }}."
+      loop: "{{ (loopbacks_shared + loopbacks_host) | unique | list }}"

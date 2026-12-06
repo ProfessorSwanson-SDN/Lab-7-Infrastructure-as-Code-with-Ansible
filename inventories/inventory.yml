@@ -1,0 +1,17 @@
+---
+all:
+  children:
+    iosxe:
+      vars:
+        ansible_network_os: cisco.ios.ios
+        ansible_connection: ansible.netcommon.network_cli
+      hosts:
+        cat8k:
+          ansible_host: devnetsandboxiosxec8k.cisco.com
+          ansible_user: keianman
+          ansible_password: 5Om_ag3h#a4LO$la
+          ansible_port: 22
+        cat9k:
+          ansible_host: devnetsandboxiosxec9k.cisco.com
+          ansible_user: keianman
+          ansible_password: tWuJb*!4EQoML75B

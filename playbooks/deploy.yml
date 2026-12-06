@@ -1,0 +1,44 @@
+---
+- name: Deploy rendered IOS XE configurations
+  hosts: iosxe
+  gather_facts: false
+
+  tasks:
+    - name: Create the local dry-run directory
+      ansible.builtin.file:
+        path: "{{ playbook_dir }}/../data/dryrun"
+        state: directory
+        mode: '0755'
+      delegate_to: localhost
+      run_once: true
+      check_mode: false
+      when: ansible_check_mode
+
+    - name: Compare the rendered config with the running config
+      cisco.ios.ios_config:
+        src: "{{ playbook_dir }}/../data/rendered/{{ inventory_hostname }}.cfg"
+        save_when: never
+      register: deploy_result
+
+    - name: Save the proposed changes for this device
+      ansible.builtin.copy:
+        dest: "{{ playbook_dir }}/../data/dryrun/{{ inventory_hostname }}.diff"
+        mode: '0600'
+        content: |
+          Device: {{ inventory_hostname }}
+          {% if deploy_result.changed %}
+          Proposed IOS commands:
+          {% for command in deploy_result.commands | default([]) %}
+          + {{ command }}
+          {% endfor %}
+          {% if deploy_result.banners | default({}) %}
+          Proposed banner changes:
+          {{ deploy_result.banners | to_nice_yaml }}
+          {% endif %}
+          {% else %}
+          No changes proposed.
+          {% endif %}
+      delegate_to: localhost
+      check_mode: false
+      diff: false
+      when: ansible_check_mode

@@ -1,0 +1,8 @@
+Device: cat9k
+Proposed IOS commands:
++ hostname cat9k
++ ip domain name lab7.example
++ banner motd #Authorized access only.#
++ logging host 192.0.2.50!
++ interface Loopback11
++ interface Loopback101
