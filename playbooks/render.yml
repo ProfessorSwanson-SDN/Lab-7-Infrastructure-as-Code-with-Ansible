@@ -1,0 +1,20 @@
+---
+- name: Render IOS XE configs locally
+  hosts: iosxe
+  gather_facts: false
+
+  tasks:
+    - name: Create the rendered output directory
+      ansible.builtin.file:
+        path: "{{ playbook_dir }}/../data/rendered"
+        state: directory
+        mode: '0755'
+      delegate_to: localhost
+      run_once: true
+
+    - name: Render the device configuration
+      ansible.builtin.template:
+        src: "{{ playbook_dir }}/../templates/device_config.j2"
+        dest: "{{ playbook_dir }}/../data/rendered/{{ inventory_hostname }}.cfg"
+        mode: '0644'
+      delegate_to: localhost

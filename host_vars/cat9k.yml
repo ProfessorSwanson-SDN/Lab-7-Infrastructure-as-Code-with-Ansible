@@ -1,0 +1,4 @@
+---
+hostname: cat9k
+loopbacks_host:
+  - Loopback101

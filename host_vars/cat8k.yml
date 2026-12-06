@@ -1,0 +1,4 @@
+---
+hostname: cat8k
+loopbacks_host:
+  - Loopback100

@@ -1,0 +1,4 @@
+{% for loopback in (loopbacks_shared + loopbacks_host) | unique %}
+interface {{ loopback }}
+!
+{% endfor %}

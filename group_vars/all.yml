@@ -1,0 +1,6 @@
+---
+domain_name: lab7.example
+logging_server: 192.0.2.50
+loopbacks_shared:
+  - Loopback10
+  - Loopback11
