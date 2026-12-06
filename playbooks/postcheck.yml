@@ -1,0 +1,22 @@
+---
+- name: Verify Cisco configurations
+  hosts: ios
+  gather_facts: false
+
+  vars:
+    ansible_user: "{{ lookup('env', 'ANSIBLE_NET_USERNAME') }}"
+    ansible_password: "{{ lookup('env', 'ANSIBLE_NET_PASSWORD') }}"
+
+  tasks:
+    - name: Check loopback interfaces
+      cisco.ios.ios_command:
+        commands:
+          - show ip interface brief | include Loopback
+          - show running-config | section Loopback
+      register: postcheck_output
+
+    - name: Save postcheck output
+      ansible.builtin.copy:
+        content: "{{ postcheck_output.stdout | join('\n\n') }}"
+        dest: "{{ playbook_dir }}/../data/postcheck/{{ inventory_hostname }}.txt"
+      delegate_to: localhost

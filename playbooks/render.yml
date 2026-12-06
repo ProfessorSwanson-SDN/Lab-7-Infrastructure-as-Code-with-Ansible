@@ -1,0 +1,11 @@
+---
+- name: Render Cisco configurations
+  hosts: ios
+  gather_facts: false
+
+  tasks:
+    - name: Render combined configuration locally
+      ansible.builtin.template:
+        src: ../templates/combined.j2
+        dest: "{{ playbook_dir }}/../data/rendered/{{ inventory_hostname }}.cfg"
+      delegate_to: localhost

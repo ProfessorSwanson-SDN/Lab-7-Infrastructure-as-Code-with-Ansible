@@ -1,0 +1,19 @@
+[WARNING]: Ansible is being run in a world writable directory (/workspaces/Lab-7-Infrastructure-as-Code-with-Ansible), ignoring it as an ansible.cfg source. For more information see https://docs.ansible.com/ansible/devel/reference_appendices/config.html#cfg-in-world-writable-dir
+/home/vscode/.local/lib/python3.11/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+
+PLAY [Verify Cisco configurations] *********************************************
+
+TASK [Check loopback interfaces] ***********************************************
+[WARNING]: ansible-pylibssh not installed, falling back to paramiko
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: The paramiko connection plugin is deprecated. This feature will be removed from ansible-core version 2.21.
+[DEPRECATION WARNING]: Passing `warnings` to `exit_json` or `fail_json` is deprecated. This feature will be removed from ansible-core version 2.23. Use `AnsibleModule.warn` instead.
+ok: [cat9k]
+
+TASK [Save postcheck output] ***************************************************
+changed: [cat9k -> localhost]
+
+PLAY RECAP *********************************************************************
+cat9k                      : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

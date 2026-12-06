@@ -1,0 +1,6 @@
+{% for item in loopbacks_shared + loopbacks_host %}
+interface {{ item.name }}
+ description Configured by Ansible
+ ip address {{ item.ip }} {{ item.mask }}
+!
+{% endfor %}
