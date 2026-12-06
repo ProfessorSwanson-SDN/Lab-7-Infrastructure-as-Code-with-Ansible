@@ -1,0 +1,17 @@
+
+PLAY [Deploy Cisco configurations] *********************************************
+
+TASK [Apply rendered configuration] ********************************************
+[ERROR]: Task failed: Action failed: timed out
+Origin: /workspaces/Lab-7-Infrastructure-as-Code-with-Ansible/playbooks/deploy.yml:11:7
+
+ 9
+10   tasks:
+11     - name: Apply rendered configuration
+         ^ column 7
+
+fatal: [cat8k]: FAILED! => {"changed": false, "msg": "timed out"}
+
+PLAY RECAP *********************************************************************
+cat8k                      : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+
